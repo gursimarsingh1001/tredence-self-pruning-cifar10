@@ -1,0 +1,23 @@
+{
+  "run_name": "lambda_2e-04_seed_42",
+  "lambda_sparsity": 0.0002,
+  "epochs": 15,
+  "threshold": 0.01,
+  "final_evaluation": {
+    "classification_loss": 1.620807871222496,
+    "sparsity_loss": 35726.05078125,
+    "total_loss": 8.76601755619049,
+    "accuracy": 40.9,
+    "sparsity_percentage": 93.84235032390639
+  },
+  "final_gate_statistics": {
+    "min_gate": 0.007382970303297043,
+    "mean_gate": 0.00972101278603077,
+    "median_gate": 0.009237837977707386,
+    "p10_gate": 0.009173648431897163,
+    "p25_gate": 0.009199950844049454,
+    "pct_below_0.1": 99.93646493626358,
+    "pct_below_0.05": 99.89483382383672,
+    "pct_below_0.01": 93.84235032390637
+  }
+}
