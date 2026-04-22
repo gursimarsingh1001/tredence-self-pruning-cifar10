@@ -82,42 +82,25 @@ The pattern is what I would expect from this objective:
 
 So the self-pruning mechanism is doing the right kind of trade-off: more regularization produces a smaller effective network, but also makes the classifier less expressive.
 
-## Interpreting the Saved Artifacts
+## Checked-In Artifacts
 
-There are two important artifact types in the repository.
+To keep the repository lighter and easier to review, I kept only the smaller checked-in outputs that directly support the case study:
 
-First, the best validation checkpoint:
+- `outputs/results.csv`
+- `outputs/summary.md`
+- `outputs/metrics/final_sparse_summary.json`
+- `outputs/plots/final_sparse_gate_hist.png`
 
-- checkpoint: `outputs/checkpoints/best.pt`
-- eval summary: `outputs/metrics/best_eval.json`
-- histogram: `outputs/plots/best_gate_hist.png`
-
-This is the highest-accuracy saved model from the `lambda=2e-4` run. It comes from epoch `12`, where validation accuracy reached `41.30%`.
-
-Second, the final sparse endpoint that matches the first row of the table:
-
-- final summary: `outputs/metrics/final_sparse_summary.json`
-- final histogram: `outputs/plots/final_sparse_gate_hist.png`
-
-This corresponds to the last epoch of the same run and records:
+The final sparse summary and histogram correspond to the last epoch of the `lambda=2e-4` run, so they line up directly with the first row of the table:
 
 - `40.90%` test accuracy
 - `93.84%` sparsity
 
-Keeping both is useful because they answer slightly different questions. The best checkpoint shows the best validation accuracy reached during training, while the final sparse endpoint shows the final state of the pruning process that is actually reported in the sweep table.
+The training code still saves and evaluates checkpoints when you run it locally, but the large checkpoint file itself is no longer kept in the repository because it is not necessary for the written submission.
 
 ## What I Observed
 
-One interesting behavior in these runs is that thresholded sparsity stays low for much of training and then jumps sharply near the end. That is why the best checkpoint can still show `0.00%` sparsity under the strict `1e-2` threshold even though its gates are already very small overall.
-
-In the saved evaluation for `best.pt`, the gates are already close to the threshold:
-
-- mean gate value `0.01395`
-- minimum gate value `0.01190`
-- `99.93%` of gates below `0.1`
-- `99.88%` of gates below `0.05`
-
-By the final epoch, enough of those gates move below `0.01` that the reported sparsity becomes `93.84%`.
+One interesting behavior in these runs is that thresholded sparsity stays low for much of training and then jumps sharply near the end. In other words, the gates do not drift toward zero at a perfectly steady pace; many of them remain just above the threshold for a while and then cross it late in training. That is consistent with the final sparse summary, where the mean gate value is already close to the threshold and `93.84%` of gates end up below `1e-2` by the last epoch.
 
 ## Takeaway
 

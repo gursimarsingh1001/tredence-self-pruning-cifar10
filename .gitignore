@@ -9,17 +9,13 @@ utils/__pycache__/
 
 outputs/checkpoints/*
 !outputs/checkpoints/.gitkeep
-!outputs/checkpoints/best.pt
 
 outputs/plots/*
 !outputs/plots/.gitkeep
-!outputs/plots/best_gate_hist.png
-!outputs/plots/best_eval_hist.png
 !outputs/plots/final_sparse_gate_hist.png
 
 outputs/metrics/*
 !outputs/metrics/.gitkeep
-!outputs/metrics/best_eval.json
 !outputs/metrics/final_sparse_summary.json
 
 outputs/sweeps/*

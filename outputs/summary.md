@@ -10,8 +10,6 @@ The current checked-in table is a quick validation result rather than a full-dat
 | 5e-04 | 37.10 | 98.09 |
 | 1e-03 | 34.20 | 99.33 |
 
-The table reports final-epoch accuracy and final-epoch thresholded sparsity, which is why it can be much sparser than the accuracy-selected checkpoint artifact. The representative checked-in checkpoint is `outputs/checkpoints/best.pt`, copied from the best run in this sweep. Its paired histogram is `outputs/plots/best_gate_hist.png`, and its structured evaluation summary is `outputs/metrics/best_eval.json`.
+The table reports final-epoch accuracy and final-epoch thresholded sparsity. To keep the repository lightweight, the checked-in artifacts focus on the final sparse endpoint rather than also keeping the larger checkpoint and duplicate evaluation outputs.
 
-For a cleaner presentation of the sparsity-accuracy trade-off, the repository also keeps `outputs/plots/final_sparse_gate_hist.png` and `outputs/metrics/final_sparse_summary.json`. Those two files correspond to the final epoch of the `lambda=2e-4` run, so they align exactly with the first row in the table.
-
-For the current checked-in checkpoint, evaluation on the same `1000`-example subset gives `41.30%` accuracy with `0.00%` sparsity under the strict `1e-2` threshold, while the saved gate statistics show mean gate value `0.01395`, minimum gate value `0.01190`, `99.93%` of gates below `0.1`, and `99.88%` below `0.05`. That near-threshold behavior explains why the final epoch of the same run crosses into high measured sparsity so abruptly.
+The representative checked-in files are `outputs/plots/final_sparse_gate_hist.png` and `outputs/metrics/final_sparse_summary.json`. Those two files correspond to the final epoch of the `lambda=2e-4` run, so they align exactly with the first row in the table.

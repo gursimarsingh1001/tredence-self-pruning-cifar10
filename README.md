@@ -8,7 +8,7 @@ The core idea is simple: instead of pruning a trained model afterward, the netwo
 
 - A modular PyTorch implementation with separate model, data, loss, metric, plotting, and training files.
 - A standalone fallback script, [main_single_file.py](/D:/AI%20intern%20project/main_single_file.py), in case a one-file submission is preferred.
-- Checked-in artifacts that show both the best validation checkpoint and a final sparse endpoint from the sweep.
+- Checked-in lightweight artifacts that show the final sweep table and one representative gate-distribution plot.
 
 ## Setup
 
@@ -32,6 +32,8 @@ Evaluate a saved checkpoint:
 ```bash
 python evaluate.py --checkpoint outputs/checkpoints/best.pt
 ```
+
+The checkpoint itself is not checked into the repository anymore, to keep the repo lightweight. Running `train.py` will create `outputs/checkpoints/best.pt`, after which the evaluation command works as shown.
 
 Run the sweep:
 
@@ -114,15 +116,14 @@ Current sweep table:
 
 ## How To Read the Checked-In Artifacts
 
-There are two slightly different stories in the artifacts, and that is intentional:
+The repository now keeps only the lighter checked-in outputs that are useful for review:
 
-- [outputs/checkpoints/best.pt](/D:/AI%20intern%20project/outputs/checkpoints/best.pt) is the best validation checkpoint from the least aggressive run.
-- [outputs/metrics/best_eval.json](/D:/AI%20intern%20project/outputs/metrics/best_eval.json) and [outputs/plots/best_gate_hist.png](/D:/AI%20intern%20project/outputs/plots/best_gate_hist.png) describe that checkpoint.
-- [outputs/metrics/final_sparse_summary.json](/D:/AI%20intern%20project/outputs/metrics/final_sparse_summary.json) and [outputs/plots/final_sparse_gate_hist.png](/D:/AI%20intern%20project/outputs/plots/final_sparse_gate_hist.png) describe the final epoch of the same sweep member, which is the sparse endpoint that matches the first row of the table exactly.
+- [outputs/results.csv](/D:/AI%20intern%20project/outputs/results.csv) is the sweep table in CSV form.
+- [outputs/summary.md](/D:/AI%20intern%20project/outputs/summary.md) is the same result in a quick readable Markdown format.
+- [outputs/metrics/final_sparse_summary.json](/D:/AI%20intern%20project/outputs/metrics/final_sparse_summary.json) records the final sparse endpoint for the best-performing run in the checked-in sweep.
+- [outputs/plots/final_sparse_gate_hist.png](/D:/AI%20intern%20project/outputs/plots/final_sparse_gate_hist.png) is the representative histogram for that final sparse endpoint.
 
-Why keep both?
-
-The assignment asks for final accuracy and sparsity, but it also makes sense to save the best checkpoint by accuracy. In this project, those are not always the same moment in training. The best checkpoint for `lambda=2e-4` reaches `41.30%` accuracy, but its gates are still slightly above the strict `1e-2` threshold. By the final epoch, the same run reaches `40.90%` accuracy and `93.84%` sparsity.
+I removed the checked-in checkpoint and duplicate evaluation artifacts because they were not required by the case study itself and made the repository heavier than it needed to be. They can still be regenerated locally by rerunning training or evaluation.
 
 ## Folder Structure
 
@@ -162,8 +163,8 @@ The assignment asks for final accuracy and sparsity, but it also makes sense to 
 - Report: [report/report.md](/D:/AI%20intern%20project/report/report.md)
 - Sweep table: [outputs/results.csv](/D:/AI%20intern%20project/outputs/results.csv)
 - Human-readable sweep summary: [outputs/summary.md](/D:/AI%20intern%20project/outputs/summary.md)
-- Best checkpoint eval: [outputs/metrics/best_eval.json](/D:/AI%20intern%20project/outputs/metrics/best_eval.json)
 - Final sparse endpoint: [outputs/metrics/final_sparse_summary.json](/D:/AI%20intern%20project/outputs/metrics/final_sparse_summary.json)
+- Representative plot: [outputs/plots/final_sparse_gate_hist.png](/D:/AI%20intern%20project/outputs/plots/final_sparse_gate_hist.png)
 
 ## Submission Checklist
 
